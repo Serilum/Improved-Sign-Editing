@@ -1,6 +1,6 @@
 package com.serilum.improvedsignediting.events;
 
-import com.natamus.collective.functions.ScreenFunctions;
+import com.serilum.collective.functions.ScreenFunctions;
 import com.serilum.improvedsignediting.config.ConfigHandler;
 import com.serilum.improvedsignediting.data.Constants;
 import com.serilum.improvedsignediting.util.Util;
@@ -70,7 +70,7 @@ public class SignEditEvent {
 
 			ScreenFunctions.signSetMessage(signEditScreen, lineMessageWithoutLastWord, signLine, false);
 			ScreenFunctions.signSetMessage(signEditScreen, lineMessageLastWord, signLine + 1, true);
-			ScreenFunctions.getSignFieldFromScreen(signEditScreen).setCursorToEnd();
+			ScreenFunctions.getSignFieldFromScreen(signEditScreen).moveCursorToEnd(false);
 
 			Util.preJumpLine = signLine;
 			if (!Util.linesJumped.contains(signLine)) {
@@ -90,7 +90,7 @@ public class SignEditEvent {
 
 			ScreenFunctions.signSetMessage(signEditScreen, newContent, signLine - 1, true);
 			ScreenFunctions.signSetMessage(signEditScreen, "", signLine, false);
-			ScreenFunctions.getSignFieldFromScreen(signEditScreen).setCursorToEnd();
+			ScreenFunctions.getSignFieldFromScreen(signEditScreen).moveCursorToEnd(false);
 
 			if (Util.linesJumped.contains(signLine - 1)) {
 				Util.preJumpLine = signLine - 1;

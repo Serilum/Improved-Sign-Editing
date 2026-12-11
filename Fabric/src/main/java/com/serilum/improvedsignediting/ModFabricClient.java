@@ -4,7 +4,7 @@ import com.serilum.improvedsignediting.events.SignEditEvent;
 
 import net.fabricmc.api.ClientModInitializer;
 import com.serilum.improvedsignediting.util.Reference;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 
