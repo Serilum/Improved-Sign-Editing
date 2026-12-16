@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="improvedsignediting"
-version="1.7"
+version="2.0"
 displayName="Improved Sign Editing"
 displayURL="https://serilum.com/mod/improved-sign-editing"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.improvedsignediting]]
     modId="collective"
     mandatory=true
-    versionRange="[8.92,)"
+    versionRange="[9.0,)"
     ordering="NONE"
     side="BOTH"
 
