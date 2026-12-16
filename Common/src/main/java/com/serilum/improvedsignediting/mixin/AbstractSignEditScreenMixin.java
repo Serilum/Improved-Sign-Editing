@@ -1,17 +1,22 @@
 package com.serilum.improvedsignediting.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.serilum.improvedsignediting.config.ConfigHandler;
 import com.serilum.improvedsignediting.data.Buttons;
+import com.serilum.improvedsignediting.events.SignEditEvent;
 import com.serilum.improvedsignediting.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = AbstractSignEditScreen.class, priority = 1001)
 public abstract class AbstractSignEditScreenMixin extends Screen {
@@ -53,8 +58,25 @@ public abstract class AbstractSignEditScreenMixin extends Screen {
 		}
 	}
 
-	@Inject(method = "onDone()V", at = @At(value = "TAIL"))
-	private void onDone(CallbackInfo ci) {
-		Util.clearEditVariables();
+	@Inject(method = "charTyped(Lnet/minecraft/client/input/CharacterEvent;)Z", at = @At(value = "HEAD"), cancellable = true)
+	public void charTyped(CharacterEvent event, CallbackInfoReturnable<Boolean> cir) {
+		if (!event.isAllowedChatCharacter()) {
+			return;
+		}
+
+		if (SignEditEvent.onCharTyped((AbstractSignEditScreen)(Object)this, event.codepointAsString())) {
+			cir.setReturnValue(true);
+		}
+	}
+
+	@Inject(method = "keyPressed(Lnet/minecraft/client/input/KeyEvent;)Z", at = @At(value = "HEAD"), cancellable = true)
+	public void keyPressed(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+		if (event.key() != InputConstants.KEY_BACKSPACE) {
+			return;
+		}
+
+		if (SignEditEvent.onBackspacePressed((AbstractSignEditScreen)(Object)this)) {
+			cir.setReturnValue(true);
+		}
 	}
 }
