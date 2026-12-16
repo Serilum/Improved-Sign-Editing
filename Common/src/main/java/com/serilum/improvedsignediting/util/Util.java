@@ -1,44 +1,51 @@
 package com.serilum.improvedsignediting.util;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import com.natamus.collective.functions.ScreenFunctions;
+import com.serilum.improvedsignediting.config.ConfigHandler;
+import com.serilum.improvedsignediting.data.Constants;
+import net.minecraft.client.gui.font.TextFieldHelper;
+import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 
 public class Util {
 	public static boolean improvedEditingEnabled = true;
 	public static boolean shouldResetButton = false;
 
-	public static List<Integer> linesJumped = new ArrayList<Integer>();
-	public static List<String> preMessages = Arrays.asList("", "", "", "");
-	public static int preJumpLine = -1;
-	public static int preLineWidth = -1;
-	public static int startLine = -1;
-
-	public static void clearEditVariables() {
-		linesJumped = new ArrayList<Integer>();
-		preMessages = Arrays.asList("", "", "", "");
-		preJumpLine = -1;
-		preLineWidth = -1;
+	public static boolean isImprovedEditingActive() {
+		return ConfigHandler.enableImprovedEditing && improvedEditingEnabled;
 	}
 
-	public static boolean messagesAreEqual(List<String> messageList) {
-		for (int i = 0; i < messageList.size(); i++) {
-			if (!messageList.get(i).equals(preMessages.get(i))) {
-				return false;
-			}
-		}
-		return true;
+	public static boolean fitsOnSign(AbstractSignEditScreen signEditScreen, String lineText) {
+		int maxLineWidth = ScreenFunctions.getSignBlockEntityFromScreen(signEditScreen).getMaxTextLineWidth();
+		return Constants.font.width(lineText) <= maxLineWidth;
 	}
 
-	public static int getStartLine(List<String> messageList) {
-		int i = 0;
-		for (String message : messageList) {
-			if (message.strip().equals("")) {
-				i += 1;
-				continue;
-			}
-			break;
+	public static boolean isCursorAt(AbstractSignEditScreen signEditScreen, int position) {
+		TextFieldHelper signField = ScreenFunctions.getSignFieldFromScreen(signEditScreen);
+		return signField.getCursorPos() == position && signField.getSelectionPos() == position;
+	}
+
+	public static void moveCursorTo(AbstractSignEditScreen signEditScreen, int position) {
+		ScreenFunctions.getSignFieldFromScreen(signEditScreen).setCursorPos(position, false);
+	}
+
+	public static String getLastWord(String text) {
+		return text.substring(text.lastIndexOf(" ") + 1);
+	}
+
+	public static String getTextBeforeLastWord(String text) {
+		int lastSpaceIndex = text.lastIndexOf(" ");
+		if (lastSpaceIndex < 0) {
+			return "";
 		}
-		return i;
+
+		return text.substring(0, lastSpaceIndex).stripTrailing();
+	}
+
+	public static String joinLines(String previousLineText, String lineText) {
+		if (previousLineText.isEmpty() || lineText.isEmpty() || previousLineText.endsWith(" ")) {
+			return previousLineText + lineText;
+		}
+
+		return previousLineText + " " + lineText;
 	}
 }
