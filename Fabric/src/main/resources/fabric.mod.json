@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "improvedsignediting",
-  "version": "1.7",
+  "version": "2.0",
 
   "name": "Improved Sign Editing",
   "description": "Improves the functionality of editing signs, automatically go to the next and previous line.",
@@ -15,8 +15,8 @@
   "license": "All Rights Reserved",
   "icon": "icon.png",
 
-  "environment": "*",
-  "entrypoints": { "main": [ "com.serilum.improvedsignediting.ModFabric" ], "client": [ "com.serilum.improvedsignediting.ModFabricClient" ], "modmenu": [ "com.serilum.improvedsignediting.fabric.config.IntegrateModMenu" ] },
+  "environment": "client",
+  "entrypoints": { "main": [ "com.serilum.improvedsignediting.ModFabric" ], "modmenu": [ "com.serilum.improvedsignediting.fabric.config.IntegrateModMenu" ] },
   "mixins": [
     "improvedsignediting.mixins.json"
   ],
@@ -26,13 +26,13 @@
     "fabric": "*",
     "minecraft": ">=1.20",
     "java": ">=17",
-    "collective": ">=8.40"
+    "collective": ">=9.0"
   },
 
   "custom": {
     "modmenu": {
       "links": {
-        "Donate <3" : "https://serilum.com/donate"
+        "❤ Patreon" : "https://link.serilum.com/patreon"
       }
     }
   },
@@ -44,8 +44,6 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " Andrean Olgo",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
